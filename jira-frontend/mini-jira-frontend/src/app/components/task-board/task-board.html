@@ -1,0 +1,93 @@
+<div class="topbar">
+  <h1>Mini Jira Board</h1>
+  <button class="add-btn" (click)="showForm = true">+ Add Task</button>
+</div>
+
+<!-- Dashboard -->
+<app-dashboard [tasks]="tasks"></app-dashboard>
+
+<!-- Add Task Modal -->
+<div class="modal" *ngIf="showForm">
+  <div class="modal-content">
+    <app-task-form (taskAdded)="onTaskAdded($event)"></app-task-form>
+    <button class="delete" (click)="showForm=false">Close</button>
+  </div>
+</div>
+
+<!-- Edit Task Modal -->
+<div class="modal" *ngIf="editMode">
+  <div class="modal-content">
+    <h2>Edit Task</h2>
+
+    <input [(ngModel)]="selectedTask.title" placeholder="Title" />
+    <input [(ngModel)]="selectedTask.description" placeholder="Description" />
+    <input [(ngModel)]="selectedTask.assignee" placeholder="Assignee" />
+
+    <select [(ngModel)]="selectedTask.priority">
+      <option value="LOW">LOW</option>
+      <option value="MEDIUM">MEDIUM</option>
+      <option value="HIGH">HIGH</option>
+    </select>
+
+    <input type="date" [(ngModel)]="selectedTask.dueDate" />
+
+    <div class="actions">
+      <button (click)="updateTask()">Update</button>
+      <button class="delete" (click)="editMode=false">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Kanban Board -->
+<div class="board">
+
+  <!-- TODO -->
+  <div class="column">
+    <h2>To Do</h2>
+
+    <div *ngFor="let t of todo" class="task-card">
+      <h3>{{t.title}}</h3>
+      <p>{{t.description}}</p>
+      <small>{{t.assignee}}</small>
+
+      <div class="actions">
+        <button (click)="editTask(t)">Edit</button>
+        <button (click)="changeStatus(t,'IN_PROGRESS')">Start</button>
+        <button class="delete" (click)="deleteTask(t.id!)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN PROGRESS -->
+  <div class="column">
+    <h2>In Progress</h2>
+
+    <div *ngFor="let t of inProgress" class="task-card">
+      <h3>{{t.title}}</h3>
+      <p>{{t.description}}</p>
+
+      <div class="actions">
+        <button (click)="editTask(t)">Edit</button>
+        <button (click)="changeStatus(t,'DONE')">Done</button>
+        <button class="delete" (click)="deleteTask(t.id!)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DONE -->
+  <div class="column">
+    <h2>Done</h2>
+
+    <div *ngFor="let t of done" class="task-card">
+      <h3>{{t.title}}</h3>
+      <p>{{t.description}}</p>
+
+      <div class="actions">
+        <button (click)="editTask(t)">Edit</button>
+        <button (click)="changeStatus(t,'TODO')">Reopen</button>
+        <button class="delete" (click)="deleteTask(t.id!)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+</div>

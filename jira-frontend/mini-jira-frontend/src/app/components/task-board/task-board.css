@@ -1,0 +1,218 @@
+/* ===============================
+   GLOBAL BACKGROUND
+================================ */
+body{
+  margin:0;
+  background: linear-gradient(135deg,#1f3c88,#274b8a,#2c5aa0);
+  font-family: "Segoe UI", Arial;
+}
+
+/* ===============================
+   TOP BAR
+================================ */
+.topbar{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  padding:30px 40px;
+}
+
+.topbar h1{
+  color:white;
+  font-size:32px;
+  font-weight:bold;
+}
+
+.add-btn{
+  position:absolute;
+  right:40px;
+  background:#ff7b00;
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.add-btn:hover{
+  background:#e66900;
+}
+
+/* ===============================
+   DASHBOARD
+================================ */
+app-dashboard{
+  display:block;
+  margin-bottom:25px;
+}
+
+/* ===============================
+   BOARD LAYOUT
+================================ */
+.board{
+  display:flex;
+  gap:25px;
+  padding:20px 40px 40px;
+}
+
+/* ===============================
+   COLUMNS
+================================ */
+.column{
+  flex:1;
+  padding:18px;
+  border-radius:14px;
+  min-height:520px;
+}
+
+.column:nth-child(1){ background:#e4e7ec; }
+.column:nth-child(2){ background:#e9fff5; }
+.column:nth-child(3){ background:#ede9ff; }
+
+.column h2{
+  text-align:center;
+  margin-bottom:15px;
+  color:#172b4d;
+  font-weight:600;
+}
+
+/* ===============================
+   TASK CARD
+================================ */
+.task-card{
+  background:white;
+  padding:16px;
+  border-radius:10px;
+  margin-bottom:15px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.12);
+  transition:0.2s;
+}
+.task-card:hover{
+  transform:translateY(-3px);
+}
+
+.task-card h3{
+  margin:0 0 6px;
+  color:#172b4d;
+}
+
+.task-card p{
+  margin:0 0 6px;
+  font-size:14px;
+  color:#333;
+}
+
+.task-card small{
+  color:#6b778c;
+  font-size:12px;
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+.actions{
+  margin-top:10px;
+}
+
+button{
+  border:none;
+  padding:7px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  margin-right:6px;
+  background:#344563;
+  color:white;
+  font-size:13px;
+}
+
+button:hover{
+  opacity:0.9;
+}
+
+.delete{
+  background:#de350b;
+}
+
+.delete:hover{
+  background:#a30000;
+}
+
+/* ===============================
+   MODAL BACKGROUND
+================================ */
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.55);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+
+/* ===============================
+   MODAL CONTENT (ADD + EDIT)
+================================ */
+.modal-content{
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  width:360px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.25);
+  animation:fadeIn 0.25s ease;
+}
+
+.modal-content h2{
+  margin-top:0;
+  margin-bottom:15px;
+  text-align:center;
+  color:#172b4d;
+}
+
+/* ===============================
+   INPUTS (EDIT + ADD)
+================================ */
+.modal-content input,
+.modal-content select{
+  width:100%;
+  padding:9px;
+  margin-bottom:10px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  font-size:14px;
+}
+
+.modal-content input:focus,
+.modal-content select:focus{
+  outline:none;
+  border-color:#1f3c88;
+}
+
+/* ===============================
+   MODAL ACTIONS
+================================ */
+.modal-content .actions{
+  display:flex;
+  justify-content:space-between;
+  margin-top:12px;
+}
+
+.modal-content .actions button{
+  flex:1;
+}
+
+.modal-content .actions button:first-child{
+  margin-right:10px;
+}
+
+/* ===============================
+   ANIMATION
+================================ */
+@keyframes fadeIn{
+  from{ opacity:0; transform:scale(0.95); }
+  to{ opacity:1; transform:scale(1); }
+}

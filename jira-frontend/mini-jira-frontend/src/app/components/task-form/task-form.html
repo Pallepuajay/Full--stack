@@ -1,0 +1,17 @@
+<div class="form-box">
+<h2>Add Task</h2>
+
+<input placeholder="Title" [(ngModel)]="task.title"><br>
+<input placeholder="Description" [(ngModel)]="task.description"><br>
+<input placeholder="Assignee" [(ngModel)]="task.assignee"><br>
+
+<select [(ngModel)]="task.priority">
+<option>LOW</option>
+<option>MEDIUM</option>
+<option>HIGH</option>
+</select><br>
+
+<input type="date" [(ngModel)]="task.dueDate"><br>
+
+<button (click)="submit()">Save</button>
+</div>

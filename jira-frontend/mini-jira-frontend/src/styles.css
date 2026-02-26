@@ -1,0 +1,7 @@
+/* Full page background */
+body{
+  margin:0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  min-height:100vh;
+}/* You can add global styles to this file, and also import other style files */
